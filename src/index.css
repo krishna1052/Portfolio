@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+/* Design tokens. Every colour, font and easing used on the site comes from here. */
+@theme {
+  --color-*: initial;
+  --color-bg: #0d0e10;
+  --color-raised: #15171a;
+  --color-line: #2b2e33;
+  --color-line-strong: #4a4e55;
+  --color-text: #eceae5;
+  --color-muted: #a3a7ae;
+  --color-accent: #7c9dff;
+
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --text-display: clamp(2.75rem, 7.4vw, 6.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(2.125rem, 4.6vw, 4rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.035em;
+  --text-heading: clamp(1.5rem, 2.3vw, 2rem);
+  --text-heading--line-height: 1.18;
+  --text-heading--letter-spacing: -0.022em;
+  --text-lede: clamp(1.1875rem, 1.6vw, 1.4375rem);
+  --text-lede--line-height: 1.45;
+  --text-lede--letter-spacing: -0.011em;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The printed-page variant, used for one case study. */
+.theme-paper {
+  --color-bg: #ebe8e1;
+  --color-raised: #f5f3ee;
+  --color-line: #cfcbc1;
+  --color-line-strong: #98948a;
+  --color-text: #17181b;
+  --color-muted: #55585e;
+  --color-accent: #2a50cf;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    scroll-padding-top: 4rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body { overflow-x: clip; }
+  h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-accent); color: var(--color-bg); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+@utility section-space {
+  padding-block: clamp(5.5rem, 12vw, 11rem);
+}
+
+@utility link-line {
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+  &:hover { text-decoration-color: var(--color-accent); }
+}
+
+@keyframes line-up {
+  from { transform: translateY(105%); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.line-mask > span { display: block; animation: line-up 0.9s var(--ease-out) backwards; }
+.fade-up { animation: fade-up 0.8s var(--ease-out) backwards; }
+
+/* Height animation for disclosures, without measuring. */
+.disclosure { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.35s var(--ease-out), visibility 0.35s; }
+.disclosure[data-open='true'] { grid-template-rows: 1fr; visibility: visible; }
+.disclosure > div { overflow: hidden; min-height: 0; }
+
+dialog::backdrop { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Website
+node_modules/
+*.tsbuildinfo
+.playwright-mcp/
+
+# Original photos: full resolution, and may carry location metadata
+personal photos/
+
+# Source notes: private instructions and internal journals
+WEBSITE_ADDITIONS.md
+source/
